@@ -1,0 +1,39 @@
+# Créer le répertoire de configuration
+sudo mkdir -p ~/docker/mosquitto/config
+
+# Créer le fichier mosquitto.conf
+sudo tee ~/docker/mosquitto/config/mosquitto.conf > /dev/null <<EOF
+listener 1883
+allow_anonymous true
+persistence false
+log_dest stdout
+EOF
+
+# Créer le conteneur Docker
+docker run -d \
+  --name kmqtt-mosquitto \
+  --restart unless-stopped \
+  -p 127.0.0.1:1883:1883 \
+  -v ~/docker/mosquitto/config:/mosquitto/config \
+  eclipse-mosquitto:2
+  
+# Tester la réception MQTT (Subscriber)
+ docker exec -it kmqtt-mosquitto \
+  mosquitto_sub -t '#' -v -q 1
+
+# Tester la publication MQTT (Publisher) Dans un deuxième terminal
+docker exec -it kmqtt-mosquitto \
+  mosquitto_pub \
+  -t 'ipcp/dynamicpricing/ACME/area/PA-01/reservation/new' \
+  -m '{"id":"12345","price":15.50}' \
+  -q 1
+
+# SSM local (émulateur démarré sur le port 4566)
+export PLATFORM=local ENV=dev
+AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test aws --region us-east-1 \
+  --endpoint-url http://127.0.0.1:4566 ssm put-parameter \
+  --name /local/dev/mqtt/ssl-failover-url --type String --value tcp://127.0.0.1:1883
+
+# Seul local/dev accepte une connexion anonyme sans les deux paramètres suivants.
+# Pour un broker authentifié, provisionner dans SSM avec le préfixe /<PLATFORM>/<ENV>/mqtt/
+# app-user (SecureString) et app-password (SecureString), en plus de ssl-failover-url (String).

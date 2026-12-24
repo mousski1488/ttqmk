@@ -1,0 +1,7 @@
+22-12-2026 15:09:15.341 INFO  [local] [dev] [kmqtt] c.k.k.KmqttApplicationTests.logStarting - Starting KmqttApplicationTests using Java 21.0.7 with PID 728089 (started by nando in /home/nando/WORKSPACES/kmqtt)
+22-12-2026 15:09:15.347 INFO  [local] [dev] [kmqtt] c.k.k.KmqttApplicationTests.logStartupProfileInfo - The following 1 profile is active: "test"
+22-12-2026 15:09:16.087 INFO  [local] [dev] [kmqtt] c.k.k.KmqttApplicationTests.logStarted - Started KmqttApplicationTests in 1.212 seconds (process running for 2.428)
+22-12-2026 15:09:29.466 INFO  [local] [dev] [kmqtt] c.k.k.KmqttApplication.logStarting - Starting KmqttApplication using Java 21.0.7 with PID 728636 (/home/nando/WORKSPACES/kmqtt/target/classes started by nando in /home/nando/WORKSPACES/kmqtt)
+22-12-2026 15:09:29.468 INFO  [local] [dev] [kmqtt] c.k.k.KmqttApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+22-12-2026 15:09:30.214 INFO  [local] [dev] [kmqtt] c.k.k.MqttConnection.connect - MQTT connected as kmqtt-8c3f78b0-6bd2-4b41-a070-c7a49c7b9081
+22-12-2026 15:09:30.330 INFO  [local] [dev] [kmqtt] c.k.k.KmqttApplication.logStarted - Started KmqttApplication in 2.043 seconds (process running for 2.361)

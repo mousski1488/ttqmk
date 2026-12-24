@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<configuration>
+<springProperty name="FILE_NAME" source="spring.application.name" defaultValue="kmqtt"/>
+<springProperty name="APPLICATION" source="spring.application.name" defaultValue="kmqtt"/>
+<springProperty name="PLATFORM" source="app.platform" />
+<springProperty name="ENV" source="app.env" />
+<springProperty name="LOG_PATH" source="log.path"/>
+
+
+   <!-- config for STDOUT and SAVE-TO-FILE -->
+     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{dd-MM-yyyy HH:mm:ss.SSS} %-5level [${PLATFORM}] [${ENV}] [${APPLICATION}] %logger{15}.%M - %msg%n</pattern>
+        </encoder>
+    </appender>
+    
+    
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${FILE_NAME}.log</file>
+        
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>%d{dd-MM-yyyy HH:mm:ss.SSS} %-5level [${PLATFORM}] [${ENV}] [${APPLICATION}] %logger{15}.%M - %msg%n</pattern>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/archived/${FILE_NAME}_%d{dd-MM-yyyy}_%i.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+     </appender>
+
+    <!-- logger racine -->
+    <root level="error">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE" />
+    </root>
+
+    <!-- specific log -->
+    <logger name="com.kowee" additivity="false" level="info">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE" />
+    </logger>
+
+</configuration>

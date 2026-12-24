@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: kmqtt
+log:
+  path: logs
+app:
+  platform: ${PLATFORM}
+  env: ${ENV}
+
+mqtt:
+  broker-url: ${mqtt.ssl-failover-url}
+  user: ${mqtt.app-user}
+  password: ${mqtt.app-password}
